@@ -30,19 +30,22 @@ jobs:
       - name: Restore permanent signing keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.FINTRACK_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.FINTRACK_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.FINTRACK_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.FINTRACK_KEY_PASSWORD }}
         run: |
           test -n "$KEYSTORE_BASE64" || (echo "Missing FINTRACK_KEYSTORE_BASE64 secret" && exit 1)
-          test -n "$KEYSTORE_PASSWORD" || (echo "Missing FINTRACK_KEYSTORE_PASSWORD secret" && exit 1)
-          test -n "$KEY_ALIAS" || (echo "Missing FINTRACK_KEY_ALIAS secret" && exit 1)
-          test -n "$KEY_PASSWORD" || (echo "Missing FINTRACK_KEY_PASSWORD secret" && exit 1)
           echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/fintrack-release.jks"
+          test -s "$RUNNER_TEMP/fintrack-release.jks" || (echo "Keystore file is empty" && exit 1)
           echo "FINTRACK_KEYSTORE_FILE=$RUNNER_TEMP/fintrack-release.jks" >> "$GITHUB_ENV"
 
       - name: Build signed release APK
-        run: gradle --no-daemon assembleRelease
+        env:
+          FINTRACK_KEYSTORE_PASSWORD: ${{ secrets.FINTRACK_KEYSTORE_PASSWORD }}
+          FINTRACK_KEY_ALIAS: ${{ secrets.FINTRACK_KEY_ALIAS }}
+          FINTRACK_KEY_PASSWORD: ${{ secrets.FINTRACK_KEY_PASSWORD }}
+        run: |
+          test -n "$FINTRACK_KEYSTORE_PASSWORD" || (echo "Missing FINTRACK_KEYSTORE_PASSWORD secret" && exit 1)
+          test -n "$FINTRACK_KEY_ALIAS" || (echo "Missing FINTRACK_KEY_ALIAS secret" && exit 1)
+          test -n "$FINTRACK_KEY_PASSWORD" || (echo "Missing FINTRACK_KEY_PASSWORD secret" && exit 1)
+          gradle --no-daemon assembleRelease
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
