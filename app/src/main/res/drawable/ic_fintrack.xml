@@ -4,7 +4,7 @@
         <shape android:shape="rectangle">
             <corners android:radius="28dp"/>
             <gradient android:type="linear" android:angle="135"
-                android:startColor="#FF9A32" android:centerColor="#FF6B62" android:endColor="#A77AD5"/>
+                android:startColor="#FF8A24" android:centerColor="#F65A82" android:endColor="#78B9E8"/>
         </shape>
     </item>
     <item android:drawable="@drawable/ic_artha_symbol"/>
