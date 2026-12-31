@@ -193,6 +193,39 @@ html.artha-ready #page-dashboard .toolbar,html.artha-ready #page-dashboard .cont
 @keyframes arthaEntryCard{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.app,.brandmark{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}html.artha-ready .brandmark,html.artha-ready .brand b,html.artha-ready .brand small,html.artha-ready #page-dashboard .cards .card,html.artha-ready #page-dashboard .toolbar,html.artha-ready #page-dashboard .content-grid,html.artha-ready #page-dashboard>.panel{animation:none!important}}
 
+
+/* Light mode refinement: brighter emerald, cleaner surfaces, stronger text contrast. */
+:root:not([data-theme="dark"]){
+ --bg:#eaf2ec;--panel:#ffffff;--ink:#15372b;--muted:#60776b;--line:#d5e5da;
+ --green:#078653;--red:#d94f5c;--shadow:0 12px 30px rgba(16,65,45,.09);
+ --glass-line:rgba(255,255,255,.78);--glass-shadow:0 12px 32px rgba(18,74,51,.10);
+ --glass-bg:rgba(255,255,255,.78);--glass-bg-strong:rgba(255,255,255,.90)
+}
+:root:not([data-theme="dark"]) body{background:linear-gradient(130deg,#e3f1e8 0%,#d5ebdf 42%,#edf3df 100%);color:#15372b}
+:root:not([data-theme="dark"]) body:before{
+ background:radial-gradient(ellipse at 12% 15%,rgba(13,151,91,.23),transparent 34%),
+ radial-gradient(ellipse at 84% 12%,rgba(155,221,53,.26),transparent 30%),
+ radial-gradient(ellipse at 75% 82%,rgba(28,145,103,.18),transparent 35%),
+ linear-gradient(130deg,#e4f2e9 0%,#d6ecdf 45%,#eff4df 100%);
+ background-size:150% 150%
+}
+:root:not([data-theme="dark"]) .sidebar{background:linear-gradient(180deg,rgba(13,55,42,.96),rgba(9,43,32,.96));border-color:rgba(255,255,255,.18)}
+:root:not([data-theme="dark"]) .nav button{color:#d0e2d7}
+:root:not([data-theme="dark"]) .nav button.active,:root:not([data-theme="dark"]) .nav button:hover{background:rgba(91,174,125,.25);color:#fff}
+:root:not([data-theme="dark"]) .card,:root:not([data-theme="dark"]) .panel{
+ background:rgba(255,255,255,.82);border-color:rgba(255,255,255,.88);
+ box-shadow:0 12px 32px rgba(19,72,49,.09),inset 0 1px 0 rgba(255,255,255,.95)
+}
+:root:not([data-theme="dark"]) .card:first-child{background:linear-gradient(135deg,#087c54 0%,#159b6a 100%);border-color:#159b6a;color:#fff}
+:root:not([data-theme="dark"]) .card:first-child .card-head,:root:not([data-theme="dark"]) .card:first-child .sub{color:#d5f3e3}
+:root:not([data-theme="dark"]) .card:first-child .amount{color:#fff}
+:root:not([data-theme="dark"]) .heading{color:#123c2c}
+:root:not([data-theme="dark"]) .eyebrow,:root:not([data-theme="dark"]) .sub{color:#60776b}
+:root:not([data-theme="dark"]) .btn.light{background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);color:#24513e}
+:root:not([data-theme="dark"]) .field{background:rgba(255,255,255,.88);border-color:#d2e3d8;color:#173c2d}
+:root:not([data-theme="dark"]) .table th{background:#e4eee7;color:#526d5e}
+:root:not([data-theme="dark"]) .side-note{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
+
 </style></head>
 <body><div class="app">
 <aside class="sidebar"><div class="brand"><img class="brand-logo" src="assets/artha-wordmark.svg" alt="Artha"><small>PERSONAL FINANCE</small></div>
