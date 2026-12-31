@@ -14,12 +14,24 @@ import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.TextView
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.view.Gravity
+import android.view.View
+import android.view.animation.DecelerateInterpolator
 import android.util.Base64
 import java.io.File
 import java.io.FileOutputStream
 
 class MainActivity : Activity() {
     private lateinit var webView: WebView
+    private lateinit var rootLayout: FrameLayout
+    private var splashOverlay: View? = null
+    private var splashStartedAt = 0L
     private var fileChooserCallback: ValueCallback<Array<Uri>>? = null
     private val fileChooserRequestCode = 1001
 
@@ -58,13 +70,19 @@ class MainActivity : Activity() {
     @Suppress("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        splashStartedAt = android.os.SystemClock.uptimeMillis()
         webView = WebView(this)
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
         webView.settings.allowFileAccess = true
         webView.settings.allowContentAccess = true
         webView.addJavascriptInterface(DownloadBridge(), "FINTRACKBridge")
-        webView.webViewClient = WebViewClient()
+        webView.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                dismissSplashWhenReady()
+            }
+        }
         webView.webChromeClient = object : WebChromeClient() {
             override fun onShowFileChooser(
                 view: WebView?,
@@ -89,7 +107,12 @@ class MainActivity : Activity() {
                 }
             }
         }
-        setContentView(webView)
+        rootLayout = FrameLayout(this)
+        rootLayout.addView(webView, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+        ))
+        showLaunchSplash()
+        setContentView(rootLayout)
         if (savedInstanceState == null) {
             webView.loadUrl("file:///android_asset/index.html")
         } else {
