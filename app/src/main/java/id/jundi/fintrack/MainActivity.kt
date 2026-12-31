@@ -120,6 +120,76 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun showLaunchSplash() {
+        val overlay = FrameLayout(this).apply {
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                intArrayOf(Color.rgb(9, 38, 29), Color.rgb(16, 78, 57), Color.rgb(13, 48, 38))
+            )
+        }
+        val content = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+        }
+        val mark = ImageView(this).apply {
+            setImageResource(R.drawable.ic_artha_symbol)
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                intArrayOf(Color.rgb(255, 154, 50), Color.rgb(255, 107, 98), Color.rgb(167, 122, 213))
+            ).apply { cornerRadius = dp(27).toFloat() }
+            setPadding(dp(17), dp(17), dp(17), dp(17))
+            scaleX = .72f
+            scaleY = .72f
+            alpha = 0f
+        }
+        content.addView(mark, android.widget.LinearLayout.LayoutParams(dp(88), dp(88)))
+        val name = TextView(this).apply {
+            text = "ARTHA"
+            setTextColor(Color.WHITE)
+            textSize = 25f
+            letterSpacing = .18f
+            typeface = Typeface.create("sans-serif", Typeface.BOLD)
+            gravity = Gravity.CENTER
+            alpha = 0f
+            translationY = dp(7).toFloat()
+        }
+        val tagline = TextView(this).apply {
+            text = "PERSONAL FINANCE"
+            setTextColor(Color.rgb(190, 218, 203))
+            textSize = 10f
+            letterSpacing = .20f
+            gravity = Gravity.CENTER
+            alpha = 0f
+            translationY = dp(7).toFloat()
+        }
+        content.addView(name, android.widget.LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(18) })
+        content.addView(tagline, android.widget.LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(4) })
+        overlay.addView(content, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
+        rootLayout.addView(overlay, FrameLayout.LayoutParams(-1, -1))
+        splashOverlay = overlay
+        mark.animate().scaleX(1f).scaleY(1f).alpha(1f).setStartDelay(100).setDuration(650)
+            .setInterpolator(DecelerateInterpolator()).start()
+        name.animate().alpha(1f).translationY(0f).setStartDelay(260).setDuration(520)
+            .setInterpolator(DecelerateInterpolator()).start()
+        tagline.animate().alpha(1f).translationY(0f).setStartDelay(380).setDuration(520)
+            .setInterpolator(DecelerateInterpolator()).start()
+    }
+
+    private fun dismissSplashWhenReady() {
+        val overlay = splashOverlay ?: return
+        val elapsed = android.os.SystemClock.uptimeMillis() - splashStartedAt
+        val delay = (1050L - elapsed).coerceAtLeast(0L)
+        overlay.postDelayed({
+            overlay.animate().alpha(0f).setDuration(420).setInterpolator(DecelerateInterpolator())
+                .withEndAction {
+                    rootLayout.removeView(overlay)
+                    splashOverlay = null
+                }.start()
+        }, delay)
+    }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
