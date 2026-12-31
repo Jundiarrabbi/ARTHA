@@ -117,9 +117,13 @@ body{background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,syste
 :root[data-theme="dark"] .negative{color:#ff9298}
 @media(max-width:560px){.top-actions{gap:6px}#themeToggle{padding:8px 9px;font-size:11px}}
 
+
+/* ARTHA identity: retain forest/emerald/lime product palette; gradient is reserved for the brand mark. */
+.brandmark{background:linear-gradient(145deg,#ff9a32 0%,#ff6b62 43%,#a77ad5 68%,#6da9d6 84%,#f18eb5 100%)!important;color:#fff!important;display:grid;place-items:center;overflow:hidden}
+.brandmark svg{width:82%;height:82%;fill:none;stroke:#fff;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
 </style></head>
 <body><div class="app">
-<aside class="sidebar"><div class="brand"><div class="brandmark">A</div><div><b>ARTHA</b><small>PERSONAL FINANCE</small></div></div>
+<aside class="sidebar"><div class="brand"><div class="brandmark" aria-label="ARTHA"><svg viewBox="0 0 64 64" role="img" aria-hidden="true"><path d="M32 10v13q0 5-5 2L16 17l9 13q3 5-3 5H10m44 0H41q-5 0-2 5l9 11-13-9q-5-3-5 3v9M32 10V7m12 12 8-8M20 44l-8 8" /></svg></div><div><b>ARTHA</b><small>PERSONAL FINANCE</small></div></div>
 <div><div class="nav-label">Menu</div><nav class="nav" id="nav">
 <button type="button" class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button><button type="button" data-page="funds"><span class="ico">◈</span>Dana & Saldo</button><button type="button" data-page="transactions"><span class="ico">↕</span>Transaksi</button><button type="button" data-page="reports"><span class="ico">▤</span>Laporan</button><button type="button" data-page="closing"><span class="ico">◫</span>Closing</button><button type="button" data-page="backup"><span class="ico">⚙</span>Data & Backup</button>
 </nav></div><div class="side-note"><b>Mode lokal aktif</b>Data tersimpan di browser perangkat ini. Unduh backup secara berkala.</div></aside>
