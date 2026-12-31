@@ -136,7 +136,7 @@ class MainActivity : Activity() {
             setTextColor(Color.rgb(247, 248, 242))
             textSize = 49f
             letterSpacing = -.045f
-            typeface = Typeface.create("sans-serif", Typeface.MEDIUM)
+            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             gravity = Gravity.CENTER
             alpha = 0f
             translationY = dp(12).toFloat()
