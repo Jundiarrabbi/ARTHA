@@ -107,7 +107,16 @@ class MainActivity : Activity() {
                 }
             }
         }
-        rootLayout = FrameLayout(this)
+        // Draw the system status bar over the app surface with no opaque status-bar strip.
+        window.statusBarColor = Color.TRANSPARENT
+        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+        rootLayout = FrameLayout(this).apply {
+            setBackgroundColor(Color.rgb(16, 45, 37))
+            setOnApplyWindowInsetsListener { view, insets ->
+                view.setPadding(0, insets.systemWindowInsetTop, 0, 0)
+                insets
+            }
+        }
         rootLayout.addView(webView, FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
         ))
