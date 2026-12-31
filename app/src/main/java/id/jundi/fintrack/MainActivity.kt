@@ -124,63 +124,83 @@ class MainActivity : Activity() {
         val overlay = FrameLayout(this).apply {
             background = GradientDrawable(
                 GradientDrawable.Orientation.TL_BR,
-                intArrayOf(Color.rgb(9, 38, 29), Color.rgb(16, 78, 57), Color.rgb(13, 48, 38))
+                intArrayOf(Color.rgb(7, 29, 22), Color.rgb(16, 60, 45), Color.rgb(9, 37, 27))
             )
         }
         val content = android.widget.LinearLayout(this).apply {
             orientation = android.widget.LinearLayout.VERTICAL
             gravity = Gravity.CENTER
         }
-        val mark = ImageView(this).apply {
-            setImageResource(R.drawable.ic_artha_symbol)
-            background = GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                intArrayOf(Color.rgb(255, 154, 50), Color.rgb(255, 107, 98), Color.rgb(167, 122, 213))
-            ).apply { cornerRadius = dp(27).toFloat() }
-            setPadding(dp(17), dp(17), dp(17), dp(17))
-            scaleX = .72f
-            scaleY = .72f
-            alpha = 0f
-        }
-        content.addView(mark, android.widget.LinearLayout.LayoutParams(dp(88), dp(88)))
-        val name = TextView(this).apply {
-            text = "ARTHA"
-            setTextColor(Color.WHITE)
-            textSize = 25f
-            letterSpacing = .18f
-            typeface = Typeface.create("sans-serif", Typeface.BOLD)
+        val greeting = TextView(this).apply {
+            text = "Hello."
+            setTextColor(Color.rgb(247, 248, 242))
+            textSize = 49f
+            letterSpacing = -.045f
+            typeface = Typeface.create("sans-serif", Typeface.MEDIUM)
             gravity = Gravity.CENTER
             alpha = 0f
-            translationY = dp(7).toFloat()
+            translationY = dp(12).toFloat()
+        }
+        val name = TextView(this).apply {
+            text = "Artha."
+            setTextColor(Color.WHITE)
+            textSize = 48f
+            letterSpacing = -.055f
+            typeface = Typeface.create("sans-serif", Typeface.BOLD_ITALIC)
+            gravity = Gravity.CENTER
+            alpha = 0f
+            scaleX = .96f
+            scaleY = .96f
         }
         val tagline = TextView(this).apply {
             text = "PERSONAL FINANCE"
-            setTextColor(Color.rgb(190, 218, 203))
+            setTextColor(Color.rgb(185, 211, 196))
             textSize = 10f
-            letterSpacing = .20f
+            letterSpacing = .24f
             gravity = Gravity.CENTER
             alpha = 0f
-            translationY = dp(7).toFloat()
+            translationY = dp(8).toFloat()
         }
-        content.addView(name, android.widget.LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(18) })
-        content.addView(tagline, android.widget.LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(4) })
+        content.addView(greeting, android.widget.LinearLayout.LayoutParams(-2, dp(76)))
+        content.addView(name, android.widget.LinearLayout.LayoutParams(-2, dp(76)))
+        content.addView(tagline, android.widget.LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(5) })
         overlay.addView(content, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
         rootLayout.addView(overlay, FrameLayout.LayoutParams(-1, -1))
         splashOverlay = overlay
-        mark.animate().scaleX(1f).scaleY(1f).alpha(1f).setStartDelay(100).setDuration(650)
+
+        greeting.animate().alpha(1f).translationY(0f).setStartDelay(100).setDuration(620)
             .setInterpolator(DecelerateInterpolator()).start()
-        name.animate().alpha(1f).translationY(0f).setStartDelay(260).setDuration(520)
-            .setInterpolator(DecelerateInterpolator()).start()
-        tagline.animate().alpha(1f).translationY(0f).setStartDelay(380).setDuration(520)
-            .setInterpolator(DecelerateInterpolator()).start()
+
+        val greetings = listOf("Halo.", "مرحبا.", "Bonjour.")
+        greetings.forEachIndexed { index, word ->
+            val delay = 720L + index * 680L
+            greeting.postDelayed({
+                greeting.animate().alpha(0f).translationY(-dp(8).toFloat()).setDuration(220)
+                    .withEndAction {
+                        greeting.text = word
+                        greeting.translationY = dp(10).toFloat()
+                        greeting.animate().alpha(1f).translationY(0f).setDuration(360)
+                            .setInterpolator(DecelerateInterpolator()).start()
+                    }.start()
+            }, delay)
+        }
+        greeting.postDelayed({
+            greeting.animate().alpha(0f).setDuration(240).withEndAction {
+                greeting.visibility = View.GONE
+                name.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(650)
+                    .setInterpolator(DecelerateInterpolator()).start()
+                tagline.animate().alpha(1f).translationY(0f).setStartDelay(180).setDuration(500)
+                    .setInterpolator(DecelerateInterpolator()).start()
+            }.start()
+        }, 2820L)
     }
 
     private fun dismissSplashWhenReady() {
         val overlay = splashOverlay ?: return
         val elapsed = android.os.SystemClock.uptimeMillis() - splashStartedAt
-        val delay = (1050L - elapsed).coerceAtLeast(0L)
+        val delay = (4100L - elapsed).coerceAtLeast(0L)
         overlay.postDelayed({
-            overlay.animate().alpha(0f).setDuration(420).setInterpolator(DecelerateInterpolator())
+            overlay.animate().alpha(0f).setDuration(520).setInterpolator(DecelerateInterpolator())
                 .withEndAction {
                     rootLayout.removeView(overlay)
                     splashOverlay = null
