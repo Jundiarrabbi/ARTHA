@@ -176,6 +176,23 @@ body:after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;opaci
 @media(max-width:850px){.sidebar{backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* ARTHA app-entry motion: restrained logo reveal and staggered dashboard arrival */
+.app{opacity:0;transform:translateY(10px) scale(.995);filter:blur(5px);transition:opacity .72s cubic-bezier(.2,.75,.25,1),transform .82s cubic-bezier(.2,.75,.25,1),filter .82s cubic-bezier(.2,.75,.25,1)}
+html.artha-ready .app{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+.brandmark{transform:scale(.72) rotate(-12deg);opacity:0;filter:blur(7px);transition:transform .9s cubic-bezier(.16,1,.3,1) .12s,opacity .55s ease .12s,filter .7s ease .12s}
+html.artha-ready .brandmark{transform:scale(1) rotate(0);opacity:1;filter:blur(0);animation:arthaLogoGlow 2.2s ease-out .55s both}
+html.artha-ready .brand b,html.artha-ready .brand small{animation:arthaWordReveal .65s cubic-bezier(.2,.75,.25,1) both}
+html.artha-ready .brand small{animation-delay:.18s}
+html.artha-ready #page-dashboard .cards .card{animation:arthaEntryCard .68s cubic-bezier(.2,.75,.25,1) both}
+html.artha-ready #page-dashboard .cards .card:nth-child(2){animation-delay:.12s}
+html.artha-ready #page-dashboard .cards .card:nth-child(3){animation-delay:.22s}
+html.artha-ready #page-dashboard .toolbar,html.artha-ready #page-dashboard .content-grid,html.artha-ready #page-dashboard>.panel{animation:arthaEntryCard .72s cubic-bezier(.2,.75,.25,1) both;animation-delay:.28s}
+@keyframes arthaLogoGlow{0%{box-shadow:0 0 0 rgba(155,221,53,0)}45%{box-shadow:0 0 28px rgba(155,221,53,.35),0 7px 22px rgba(17,55,42,.18)}100%{box-shadow:0 7px 22px rgba(17,55,42,.18)}}
+@keyframes arthaWordReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes arthaEntryCard{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.app,.brandmark{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}html.artha-ready .brandmark,html.artha-ready .brand b,html.artha-ready .brand small,html.artha-ready #page-dashboard .cards .card,html.artha-ready #page-dashboard .toolbar,html.artha-ready #page-dashboard .content-grid,html.artha-ready #page-dashboard>.panel{animation:none!important}}
+
 </style></head>
 <body><div class="app">
 <aside class="sidebar"><div class="brand"><div class="brandmark" aria-label="ARTHA"><svg viewBox="0 0 64 64" role="img" aria-hidden="true"><path d="M32 10v13q0 5-5 2L16 17l9 13q3 5-3 5H10m44 0H41q-5 0-2 5l9 11-13-9q-5-3-5 3v9M32 10V7m12 12 8-8M20 44l-8 8" /></svg></div><div><b>ARTHA</b><small>PERSONAL FINANCE</small></div></div>
@@ -324,4 +341,5 @@ function applyTheme(theme){
 applyTheme(document.documentElement.dataset.theme||'light');
 themeButton?.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 $('dateLabel').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();if(state.allocationSettings){$('closingPctWarung').value=state.allocationSettings.warung;$('closingPctPersonal').value=state.allocationSettings.personal;$('closingPctSavings').value=state.allocationSettings.savings}updateClosingPreview();render();
-</script></body></html>
+</script><script>window.addEventListener('load',()=>{requestAnimationFrame(()=>document.documentElement.classList.add('artha-ready'));},{once:true});</script>
+</body></html>
